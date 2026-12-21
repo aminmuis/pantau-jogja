@@ -9,7 +9,6 @@
   const STORAGE_KEYS = {
     FAVORITES: "cctv_favorites",
     LAST_LOCATION: "cctv_last_location",
-    THEME: "cctv_theme",
   };
 
   const state = {
@@ -46,9 +45,6 @@
     mapCounter: document.getElementById("mapCounter"),
     viewButtons: document.querySelectorAll("[data-view]"),
     favCountBadges: document.querySelectorAll("[data-fav-count]"),
-    themeToggleBtn: document.getElementById("themeToggleBtn"),
-    themeIconSun: document.getElementById("themeIconSun"),
-    themeIconMoon: document.getElementById("themeIconMoon"),
     // Player Modal
     playerModal: document.getElementById("playerModal"),
     hlsVideo: document.getElementById("hlsVideo"),
@@ -77,10 +73,6 @@
      ======================================================================== */
 
   function loadPreferences() {
-    // Theme (dark default)
-    const savedTheme = localStorage.getItem(STORAGE_KEYS.THEME) || "dark";
-    applyTheme(savedTheme);
-
     // Favorites
     try {
       const rawFavs = localStorage.getItem(STORAGE_KEYS.FAVORITES);
@@ -132,20 +124,6 @@
     } catch (_err) {
       // Abaikan
     }
-  }
-
-  function applyTheme(theme) {
-    const resolved = theme === "light" ? "light" : "dark";
-    document.documentElement.setAttribute("data-theme", resolved);
-    const metaTheme = document.querySelector('meta[name="theme-color"]');
-    if (metaTheme) {
-      metaTheme.setAttribute("content", resolved === "light" ? "#f1f5f9" : "#0b0f14");
-    }
-    dom.themeIconSun.hidden = resolved === "light";
-    dom.themeIconMoon.hidden = resolved !== "light";
-    try {
-      localStorage.setItem(STORAGE_KEYS.THEME, resolved);
-    } catch (_err) {}
   }
 
   /* ========================================================================
@@ -502,12 +480,6 @@
      ======================================================================== */
 
   function bindEvents() {
-    // Theme toggle
-    dom.themeToggleBtn.addEventListener("click", () => {
-      const current = document.documentElement.getAttribute("data-theme");
-      applyTheme(current === "dark" ? "light" : "dark");
-    });
-
     // Level 1: Provinsi
     dom.provinceSelect.addEventListener("change", () => {
       state.selectedProvince = dom.provinceSelect.value;

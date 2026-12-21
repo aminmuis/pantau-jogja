@@ -1,13 +1,16 @@
 <!doctype html>
-<html lang="id" data-theme="dark">
+<html lang="id">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
     <meta
       name="description"
       content="Pantauan live stream CCTV publik multi-kota yang ringan, cepat, hemat kuota, dan nyaman di mobile."
     />
-    <meta name="theme-color" content="#0d1117" />
+    <meta name="theme-color" content="#f1f5f9" />
     <title>Public CCTV Live — Pantauan Multi-Kota</title>
 
     <!-- Leaflet CSS (OpenStreetMap) -->
@@ -28,9 +31,27 @@
         <div class="header-top">
           <div class="brand">
             <span class="live-dot" aria-hidden="true"></span>
-            <div>
-              <h1 class="brand-title">Public CCTV Live</h1>
-              <p class="brand-subtitle" id="cameraCountLabel">Memuat data kamera...</p>
+            <div class="brand-content">
+              <h1 class="brand-title">
+                <!-- Ganti path `src` di bawah dengan file logo Anda (ukuran 956x124) -->
+                <img
+                  src="media/Asset3.png"
+                  alt="Public CCTV Live"
+                  width="956"
+                  height="124"
+                  class="brand-logo"
+                  onerror="
+                    this.hidden = true;
+                    this.nextElementSibling.hidden = false;
+                  "
+                />
+                <span class="brand-logo-placeholder" hidden
+                  >Logo Brand (956×124)</span
+                >
+              </h1>
+              <p class="brand-subtitle" id="cameraCountLabel">
+                Memuat data kamera...
+              </p>
             </div>
           </div>
 
@@ -44,7 +65,13 @@
                 aria-pressed="true"
               >
                 <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none" />
+                  <path
+                    d="M4 6h16M4 12h16M4 18h16"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    fill="none"
+                  />
                 </svg>
                 <span>Daftar</span>
               </button>
@@ -55,8 +82,19 @@
                 aria-pressed="false"
               >
                 <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M9 4 3 7v13l6-3 6 3 6-3V4l-6 3-6-3Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" fill="none" />
-                  <path d="M9 4v13M15 7v13" stroke="currentColor" stroke-width="1.8" fill="none" />
+                  <path
+                    d="M9 4 3 7v13l6-3 6 3 6-3V4l-6 3-6-3Z"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linejoin="round"
+                    fill="none"
+                  />
+                  <path
+                    d="M9 4v13M15 7v13"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    fill="none"
+                  />
                 </svg>
                 <span>Peta</span>
               </button>
@@ -67,28 +105,18 @@
                 aria-pressed="false"
               >
                 <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="m12 3.5 2.7 5.5 6 .9-4.3 4.2 1 6-5.4-2.8-5.4 2.8 1-6-4.3-4.2 6-.9L12 3.5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" fill="none" />
+                  <path
+                    d="m12 3.5 2.7 5.5 6 .9-4.3 4.2 1 6-5.4-2.8-5.4 2.8 1-6-4.3-4.2 6-.9L12 3.5Z"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linejoin="round"
+                    fill="none"
+                  />
                 </svg>
                 <span>Favorit</span>
                 <span class="badge" data-fav-count hidden>0</span>
               </button>
             </nav>
-
-            <button
-              type="button"
-              id="themeToggleBtn"
-              class="icon-btn"
-              aria-label="Ubah tema terang/gelap"
-              title="Ubah tema"
-            >
-              <svg id="themeIconSun" viewBox="0 0 24 24" aria-hidden="true">
-                <circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="2" fill="none" />
-                <path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4m11.4-11.4 1.4-1.4" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none" />
-              </svg>
-              <svg id="themeIconMoon" viewBox="0 0 24 24" aria-hidden="true" hidden>
-                <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round" fill="none" />
-              </svg>
-            </button>
           </div>
         </div>
 
@@ -98,19 +126,47 @@
             <!-- Level 1: Provinsi -->
             <div class="select-wrap">
               <label for="provinceSelect" class="sr-only">Pilih Provinsi</label>
-              <select id="provinceSelect" class="province-select" aria-label="Filter Provinsi">
+              <select
+                id="provinceSelect"
+                class="province-select"
+                aria-label="Filter Provinsi"
+              >
                 <option value="all">Semua Provinsi</option>
               </select>
-              <svg class="select-chevron" viewBox="0 0 20 20" aria-hidden="true">
-                <path d="m6 8 4 4 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+              <svg
+                class="select-chevron"
+                viewBox="0 0 20 20"
+                aria-hidden="true"
+              >
+                <path
+                  d="m6 8 4 4 4-4"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  fill="none"
+                />
               </svg>
             </div>
 
             <!-- Search Jalan / Simpang -->
             <div class="search-wrap">
               <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true">
-                <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2" fill="none" />
-                <path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none" />
+                <circle
+                  cx="11"
+                  cy="11"
+                  r="7"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  fill="none"
+                />
+                <path
+                  d="m20 20-3.5-3.5"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  fill="none"
+                />
               </svg>
               <input
                 type="search"
@@ -133,7 +189,11 @@
           </div>
 
           <!-- Level 2: Kabupaten / Kota (Scrollable Horizontal Chips) -->
-          <div class="city-chips-wrap" role="region" aria-label="Pilih Kabupaten atau Kota">
+          <div
+            class="city-chips-wrap"
+            role="region"
+            aria-label="Pilih Kabupaten atau Kota"
+          >
             <div id="cityChips" class="city-chips"></div>
           </div>
         </div>
@@ -142,26 +202,52 @@
       <!-- Main Content -->
       <main class="app-main">
         <!-- List & Favorites View -->
-        <section id="listView" class="view-section" aria-label="Daftar Kamera CCTV">
+        <section
+          id="listView"
+          class="view-section"
+          aria-label="Daftar Kamera CCTV"
+        >
           <div id="favoritesBanner" class="info-banner" hidden>
             <span>Menampilkan kamera favorit tersimpan di perangkat ini.</span>
-            <button type="button" id="showFavOnMapBtn" class="link-btn">Lihat di Peta</button>
+            <button type="button" id="showFavOnMapBtn" class="link-btn">
+              Lihat di Peta
+            </button>
           </div>
           <div id="cameraGrid" class="camera-grid"></div>
           <div id="emptyState" class="empty-state" hidden>
             <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M15 10.5V7a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2v-3.5l6 3.5V7l-6 3.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" fill="none" />
+              <path
+                d="M15 10.5V7a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2v-3.5l6 3.5V7l-6 3.5Z"
+                stroke="currentColor"
+                stroke-width="1.6"
+                stroke-linejoin="round"
+                fill="none"
+              />
             </svg>
             <h2 id="emptyStateTitle">Kamera tidak ditemukan</h2>
-            <p id="emptyStateDesc">Coba ubah kata kunci pencarian atau pilih kota lain.</p>
-            <button type="button" id="resetFilterBtn" class="btn btn-secondary">Reset Filter</button>
+            <p id="emptyStateDesc">
+              Coba ubah kata kunci pencarian atau pilih kota lain.
+            </p>
+            <button type="button" id="resetFilterBtn" class="btn btn-secondary">
+              Reset Filter
+            </button>
           </div>
         </section>
 
         <!-- Map View -->
-        <section id="mapView" class="view-section map-section" aria-label="Peta Kamera CCTV" hidden>
+        <section
+          id="mapView"
+          class="view-section map-section"
+          aria-label="Peta Kamera CCTV"
+          hidden
+        >
           <div class="map-toolbar">
-            <button type="button" id="mapFavFilterBtn" class="chip-toggle" aria-pressed="false">
+            <button
+              type="button"
+              id="mapFavFilterBtn"
+              class="chip-toggle"
+              aria-pressed="false"
+            >
               <span>&#9733;</span> Hanya Favorit
             </button>
             <span id="mapCounter" class="map-counter">0 titik</span>
@@ -173,9 +259,9 @@
       <!-- Disclaimer Footer -->
       <footer class="app-footer">
         <p>
-          <strong>Disclaimer:</strong> Seluruh siaran CCTV bersumber dari layanan publik resmi
-          masing-masing pemerintah daerah / instansi terkait. Aplikasi ini tidak menyimpan atau
-          merekam tayangan video.
+          <strong>Disclaimer:</strong> Seluruh siaran CCTV bersumber dari
+          layanan publik resmi masing-masing pemerintah daerah / instansi
+          terkait. Aplikasi ini tidak menyimpan atau merekam tayangan video.
         </p>
       </footer>
 
@@ -188,7 +274,13 @@
           aria-pressed="true"
         >
           <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none" />
+            <path
+              d="M4 6h16M4 12h16M4 18h16"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              fill="none"
+            />
           </svg>
           <span>Daftar</span>
         </button>
@@ -199,8 +291,19 @@
           aria-pressed="false"
         >
           <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M9 4 3 7v13l6-3 6 3 6-3V4l-6 3-6-3Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" fill="none" />
-            <path d="M9 4v13M15 7v13" stroke="currentColor" stroke-width="1.8" fill="none" />
+            <path
+              d="M9 4 3 7v13l6-3 6 3 6-3V4l-6 3-6-3Z"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linejoin="round"
+              fill="none"
+            />
+            <path
+              d="M9 4v13M15 7v13"
+              stroke="currentColor"
+              stroke-width="1.8"
+              fill="none"
+            />
           </svg>
           <span>Peta</span>
         </button>
@@ -212,7 +315,13 @@
         >
           <span class="nav-icon-wrap">
             <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="m12 3.5 2.7 5.5 6 .9-4.3 4.2 1 6-5.4-2.8-5.4 2.8 1-6-4.3-4.2 6-.9L12 3.5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" fill="none" />
+              <path
+                d="m12 3.5 2.7 5.5 6 .9-4.3 4.2 1 6-5.4-2.8-5.4 2.8 1-6-4.3-4.2 6-.9L12 3.5Z"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linejoin="round"
+                fill="none"
+              />
             </svg>
             <span class="badge" data-fav-count hidden>0</span>
           </span>
@@ -237,7 +346,9 @@
         <div class="player-header">
           <div class="player-title-wrap">
             <div class="player-status-row">
-              <span id="playerStatusPill" class="status-pill is-loading">Menghubungkan</span>
+              <span id="playerStatusPill" class="status-pill is-loading"
+                >Menghubungkan</span
+              >
               <span id="playerArea" class="player-area"></span>
             </div>
             <h2 id="playerTitle" class="player-title">Nama Kamera</h2>
@@ -251,7 +362,12 @@
             data-close-modal
           >
             <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
+              <path
+                d="M6 6l12 12M18 6 6 18"
+                stroke="currentColor"
+                stroke-width="2.2"
+                stroke-linecap="round"
+              />
             </svg>
           </button>
         </div>
@@ -269,11 +385,25 @@
           <!-- Error Overlay -->
           <div id="videoError" class="video-overlay is-error" hidden>
             <svg class="error-icon" viewBox="0 0 24 24" aria-hidden="true">
-              <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8" fill="none" />
-              <path d="M12 8v5m0 3.5v.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+              <circle
+                cx="12"
+                cy="12"
+                r="9"
+                stroke="currentColor"
+                stroke-width="1.8"
+                fill="none"
+              />
+              <path
+                d="M12 8v5m0 3.5v.5"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+              />
             </svg>
             <h3 id="videoErrorTitle">Stream Tidak Dapat Dimuat</h3>
-            <p id="videoErrorMessage">Kamera sedang offline, timeout, atau diblokir kebijakan CORS.</p>
+            <p id="videoErrorMessage">
+              Kamera sedang offline, timeout, atau diblokir kebijakan CORS.
+            </p>
             <button type="button" id="retryOverlayBtn" class="btn btn-primary">
               Coba Lagi
             </button>
@@ -295,11 +425,23 @@
           </button>
           <button type="button" id="playerReloadBtn" class="btn btn-secondary">
             <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M20 12a8 8 0 1 1-2.3-5.6L20 8.5M20 4v4.5h-4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+              <path
+                d="M20 12a8 8 0 1 1-2.3-5.6L20 8.5M20 4v4.5h-4.5"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                fill="none"
+              />
             </svg>
             <span>Muat Ulang</span>
           </button>
-          <button type="button" id="closeModalBottomBtn" class="btn btn-ghost" data-close-modal>
+          <button
+            type="button"
+            id="closeModalBottomBtn"
+            class="btn btn-ghost"
+            data-close-modal
+          >
             Tutup
           </button>
         </div>

@@ -1,32 +1,8 @@
 /* ==========================================================================
-   Public CCTV Live — Mobile-First Design System
-   Dark Mode Default (Nyaman untuk Video) + Light Mode Support
+   Public CCTV Live — Mobile-First Design System (Light Mode)
    ========================================================================== */
 
 :root {
-  --bg: #0b0f14;
-  --surface: #131922;
-  --surface-elevated: #1b2330;
-  --surface-hover: #212b3b;
-  --border: #273244;
-  --text: #f1f5f9;
-  --text-muted: #94a3b8;
-  --accent: #3b82f6;
-  --accent-hover: #2563eb;
-  --accent-soft: rgba(59, 130, 246, 0.16);
-  --live: #ef4444;
-  --success: #22c55e;
-  --warning: #f59e0b;
-  --star: #fbbf24;
-  --shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
-  --radius-sm: 10px;
-  --radius-md: 14px;
-  --radius-lg: 20px;
-  --bottom-nav-h: 64px;
-  --max-width: 1180px;
-}
-
-[data-theme="light"] {
   --bg: #f1f5f9;
   --surface: #ffffff;
   --surface-elevated: #f8fafc;
@@ -37,7 +13,16 @@
   --accent: #2563eb;
   --accent-hover: #1d4ed8;
   --accent-soft: rgba(37, 99, 235, 0.12);
+  --live: #ef4444;
+  --success: #16a34a;
+  --warning: #d97706;
+  --star: #f59e0b;
   --shadow: 0 10px 28px rgba(15, 23, 42, 0.12);
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --bottom-nav-h: 64px;
+  --max-width: 1180px;
 }
 
 *,
@@ -147,11 +132,54 @@ button {
   }
 }
 
+.brand-content {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
 .brand-title {
   margin: 0;
-  font-size: 1.05rem;
-  font-weight: 700;
-  letter-spacing: -0.01em;
+  line-height: 0;
+  display: flex;
+  align-items: center;
+}
+
+.brand-logo {
+  display: block;
+  width: auto;
+  height: 26px;
+  max-width: min(240px, 100%);
+  aspect-ratio: 956 / 124;
+  object-fit: contain;
+  object-position: left center;
+}
+
+.brand-logo-placeholder {
+  display: inline-flex;
+  align-items: center;
+  height: 26px;
+  padding: 0 10px;
+  border-radius: 6px;
+  border: 1px dashed var(--border);
+  background: var(--surface);
+  color: var(--text-muted);
+  font-size: 0.72rem;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+@media (min-width: 768px) {
+  .brand-logo {
+    height: 32px;
+    max-width: 300px;
+  }
+
+  .brand-logo-placeholder {
+    height: 32px;
+  }
 }
 
 .brand-subtitle {
@@ -570,7 +598,7 @@ button {
   border-radius: var(--radius-md);
   border: 1px solid var(--border);
   overflow: hidden;
-  background: #1a2230;
+  background: var(--surface-hover);
   z-index: 1;
 }
 
