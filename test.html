@@ -1,12 +1,150 @@
 <!doctype html>
-<html lang="en">
+<html lang="id">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Document</title>
+    <title>Tes Stream CCTV (HLS)</title>
+    <script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
+    <style>
+      body {
+        font-family: system-ui, sans-serif;
+        max-width: 760px;
+        margin: 24px auto;
+        padding: 0 16px;
+        background: #121212;
+        color: #f1f1f1;
+      }
+      .controls {
+        display: flex;
+        gap: 8px;
+        margin-bottom: 12px;
+      }
+      input {
+        flex: 1;
+        padding: 10px 12px;
+        border-radius: 6px;
+        border: 1px solid #333;
+        background: #1e1e1e;
+        color: #fff;
+        font-size: 14px;
+      }
+      button {
+        padding: 10px 18px;
+        border: none;
+        border-radius: 6px;
+        background: #2563eb;
+        color: #fff;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      button:hover {
+        background: #1d4ed8;
+      }
+      video {
+        width: 100%;
+        aspect-ratio: 16 / 9;
+        background: #000;
+        border-radius: 8px;
+        display: block;
+      }
+      #status {
+        margin-top: 10px;
+        font-size: 14px;
+        color: #aaa;
+      }
+      .ok {
+        color: #4ade80 !important;
+      }
+      .err {
+        color: #f87171 !important;
+      }
+    </style>
   </head>
   <body>
-    const streamUrl =
-    https://cctvjss.jogjakota.go.id/atcs/ATCS_mirota.stream/playlist.m3u8;
+    <h2>Tes Stream CCTV (.m3u8)</h2>
+
+    <div class="controls">
+      <input
+        type="text"
+        id="urlInput"
+        placeholder="Tempel URL .m3u8 di sini..."
+      />
+      <button id="playBtn">Putar</button>
+    </div>
+
+    <video id="video" controls autoplay muted playsinline></video>
+    <p id="status">Masukkan URL .m3u8 lalu klik Putar.</p>
+
+    <script>
+      const video = document.getElementById("video");
+      const urlInput = document.getElementById("urlInput");
+      const playBtn = document.getElementById("playBtn");
+      const statusEl = document.getElementById("status");
+      let hls = null;
+
+      function setStatus(msg, type = "") {
+        statusEl.textContent = msg;
+        statusEl.className = type;
+      }
+
+      function playStream(url) {
+        url = url.trim();
+        if (!url) {
+          setStatus("URL belum diisi.", "err");
+          return;
+        }
+
+        if (hls) {
+          hls.destroy();
+          hls = null;
+        }
+
+        setStatus("Memuat stream...");
+
+        if (Hls.isSupported()) {
+          hls = new Hls({
+            lowLatencyMode: true,
+            backBufferLength: 30,
+          });
+
+          hls.loadSource(url);
+          hls.attachMedia(video);
+
+          hls.on(Hls.Events.MANIFEST_PARSED, () => {
+            setStatus("Stream terhubung.", "ok");
+            video.play().catch(() => {
+              setStatus("Stream siap, klik tombol play pada video.", "ok");
+            });
+          });
+
+          hls.on(Hls.Events.ERROR, (event, data) => {
+            console.error("HLS Error:", data);
+            if (data.fatal) {
+              setStatus(
+                `Gagal memutar: ${data.details} (cek tab Console F12 untuk detail)`,
+                "err",
+              );
+            }
+          });
+        } else if (video.canPlayType("application/vnd.apple.mpegurl")) {
+          video.src = url;
+          video.addEventListener(
+            "loadedmetadata",
+            () => {
+              setStatus("Stream terhubung (native HLS).", "ok");
+              video.play();
+            },
+            { once: true },
+          );
+        } else {
+          setStatus("Browser tidak mendukung pemutaran HLS.", "err");
+        }
+      }
+
+      playBtn.addEventListener("click", () => playStream(urlInput.value));
+      urlInput.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") playStream(urlInput.value);
+      });
+    </script>
   </body>
 </html>
