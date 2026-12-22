@@ -1,5 +1,19 @@
 [
   {
+    "id": "yogyakarta",
+    "name": "Kota Yogyakarta",
+    "province": "DI Yogyakarta",
+    "center": [-7.7956, 110.3695],
+    "zoom": 13
+  },
+  {
+    "id": "sleman",
+    "name": "Kabupaten Sleman",
+    "province": "DI Yogyakarta",
+    "center": [-7.7956, 110.3695],
+    "zoom": 13
+  },
+  {
     "id": "bandung",
     "name": "Kota Bandung",
     "province": "Jawa Barat",
@@ -18,13 +32,6 @@
     "name": "Jakarta Pusat",
     "province": "DKI Jakarta",
     "center": [-6.1862, 106.8341],
-    "zoom": 13
-  },
-  {
-    "id": "yogyakarta",
-    "name": "Kota Yogyakarta",
-    "province": "DI Yogyakarta",
-    "center": [-7.7956, 110.3695],
     "zoom": 13
   }
 ]

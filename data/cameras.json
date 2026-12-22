@@ -124,5 +124,35 @@
     "url": "https://cctvjss.jogjakota.go.id/atcs/ATCS_kmnol.stream/chunklist_w88678738.m3u8",
     "source": "Jogja Smart Service / Diskominfo DIY (Demo)",
     "enabled": true
+  },
+  {
+    "id": "amplaz",
+    "cityId": "yogyakarta",
+    "name": "Ambarrukmo Plaza",
+    "area": "Depok",
+    "description": "Pantauan dari JPO Amplaz arah timur",
+    "thumbnail": "",
+    "lat": -7.78320526037868,
+    "lng": 110.4009065485591, 
+    "type": "xhr",
+    "url": "https://ant.slemankab.go.id/CCTVLUARPEMDA/streams/624286194033618649155563.m3u8?token=undefined&subscriberId=undefined&subscriberCode=undefined?token=undefined&subscriberId=undefined&subscriberCode=undefined",
+    "source": "Pemerintah Kabupaten Sleman",
+    "enabled": false
+  },
+  {
+    "id": "simpang-jombor",
+    "cityId": "sleman",
+    "name": "Simpang Jombor",
+    "area": "Mlati",
+    "description": "Pantauan dari Pos Polisi Simpang Jombor",
+    "thumbnail": "",
+    "lat": -7.7488919718162705, 
+    "lng": 110.36198828544376, 
+    "type": "xhr",
+    "url": "https://ant.slemankab.go.id/CCTVLUARPEMDA/streams/245993371803374753849150.m3u8?token=undefined&subscriberId=undefined&subscriberCode=undefined?token=undefined&subscriberId=undefined&subscriberCode=undefined",
+    "source": "Pemerintah Kabupaten Sleman",
+    "enabled": true
   }
+
+  
 ]
