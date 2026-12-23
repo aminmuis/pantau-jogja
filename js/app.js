@@ -654,13 +654,19 @@
         throw new Error("Gagal memuat file JSON data kota/kamera.");
       }
 
-      state.cities = await citiesRes.json();
+      const rawCities = await citiesRes.json();
       const rawCameras = await camerasRes.json();
-      // Sembunyikan kamera yang sedang maintenance (enabled: false)
-      // Jika field `enabled` tidak ditulis, dianggap aktif (true)
-      state.cameras = rawCameras.filter((cam) => cam.enabled !== false);
 
+      // Sembunyikan kota yang dinonaktifkan (enabled: false)
+      // Jika field `enabled` tidak ditulis, dianggap aktif (true)
+      state.cities = rawCities.filter((city) => city.enabled !== false);
       state.cities.forEach((c) => state.cityMap.set(c.id, c));
+
+      // Sembunyikan kamera yang sedang maintenance (enabled: false)
+      // atau milik kota yang sedang dinonaktifkan
+      state.cameras = rawCameras.filter(
+        (cam) => cam.enabled !== false && state.cityMap.has(cam.cityId)
+      );
       state.cameras.forEach((cam) => state.cameraMap.set(cam.id, cam));
 
       renderProvinceOptions();

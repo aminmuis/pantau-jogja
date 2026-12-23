@@ -50,7 +50,8 @@ Buka file `data/cities.json` lalu tambahkan objek baru ke dalam array JSON:
   "name": "Kota Semarang",
   "province": "Jawa Tengah",
   "center": [-6.9667, 110.4167],
-  "zoom": 13
+  "zoom": 13,
+  "enabled": true
 }
 ```
 
@@ -60,6 +61,7 @@ Buka file `data/cities.json` lalu tambahkan objek baru ke dalam array JSON:
 - `province`: Nama provinsi untuk pengelompokan **filter bertingkat** (Provinsi → Kabupaten/Kota).
 - `center`: Koordinat `[latitude, longitude]` titik tengah peta kota tersebut.
 - `zoom`: Tingkat pembesaran awal peta Leaflet (umumnya `12`–`14`).
+- `enabled`: *(Opsional, default `true`)* Ubah menjadi `false` untuk menyembunyikan kota (beserta seluruh kameranya dan provinsinya jika tidak ada kota aktif lain) tanpa menghapus datanya.
 
 ---
 

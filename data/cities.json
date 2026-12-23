@@ -4,34 +4,39 @@
     "name": "Kota Yogyakarta",
     "province": "DI Yogyakarta",
     "center": [-7.7956, 110.3695],
-    "zoom": 13
+    "zoom": 13,
+    "enabled": true
   },
   {
     "id": "sleman",
     "name": "Kabupaten Sleman",
     "province": "DI Yogyakarta",
     "center": [-7.7956, 110.3695],
-    "zoom": 13
+    "zoom": 13,
+    "enabled": true
   },
   {
     "id": "bandung",
     "name": "Kota Bandung",
     "province": "Jawa Barat",
     "center": [-6.9175, 107.6191],
-    "zoom": 13
+    "zoom": 13,
+    "enabled": false
   },
   {
     "id": "bogor",
     "name": "Kota Bogor",
     "province": "Jawa Barat",
     "center": [-6.5971, 106.806],
-    "zoom": 13
+    "zoom": 13,
+    "enabled": false
   },
   {
     "id": "jakarta-pusat",
     "name": "Jakarta Pusat",
     "province": "DKI Jakarta",
     "center": [-6.1862, 106.8341],
-    "zoom": 13
+    "zoom": 13,
+    "enabled": false
   }
 ]
